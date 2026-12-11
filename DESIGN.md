@@ -8,6 +8,11 @@
   angle so i can see the depth of the tile piles would be better. and no turning." The camera is fixed,
   looking north, pitched 74 degrees; the turn keys, buttons and sound are gone.
 
+- December 11, 2026: "lets experiment with taking glyphs from game-icons.net". The user approved
+  downloading 18 icons (16 by Lorc, the VHS by Caro Asercion, the cardboard box by Delapouite; CC BY 3.0).
+  Each kind is one icon, filled as a vector onto the tile's face, in the kind's colour; blocked tiles show
+  it at 45 percent. The old shapes remain only as a stand-in until the icons load.
+
 ## Provisional choices (the agent's, December 11, 2026; confirm with the user)
 
 - Working name "Pair the Tiles", after Load the Truck and Copy the Tapes.

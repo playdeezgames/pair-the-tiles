@@ -16,10 +16,12 @@
 <canvas id="screen"></canvas>
 <footer>
   Pair the Tiles, a SPLORR!! game by TheGrumpyGameDev. Font m5x7 by Daniel Linssen (CC0).
+  Tile icons by Lorc, Caro Asercion and Delapouite from <a href="https://game-icons.net/">game-icons.net</a> (CC BY 3.0).
   Made in Odin by an AI agent (Claude Code) at the author's direction.<br>
   <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://opengame.io/@thegrumpygamedev">opengame.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
 </footer>
 <script type="text/javascript" src="odin.js?v=__BUILD__"></script>
+<script type="text/javascript" src="icons.js?v=__BUILD__"></script>
 <script>
   // Logical size matches W / H in src/web/main.odin. The backing store is drawn at the zoom, so lines are
   // smooth while the bitmap text stays crisp at a whole-number scale.
@@ -121,6 +123,22 @@
   const line = (x1, y1, x2, y2, rgb) => {
     ctx.strokeStyle = css(rgb); ctx.lineWidth = 0.6;
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  };
+
+  // --- Icons ---------------------------------------------------------------------------------
+  // Tile faces: icons from game-icons.net (CC BY 3.0; credits in the footer and README), 512 by 512
+  // path data in ICON_PATHS (icons.js, made by tools/build.sh), drawn as vectors onto the tile's face.
+  const icons = (typeof ICON_PATHS !== "undefined") ? ICON_PATHS.map((d) => new Path2D(d)) : [];
+  const drawIcon = (kind, x0, y0, x1, y1, x3, y3, rgb, alpha) => {
+    const p = icons[kind];
+    if (!p) return false;
+    ctx.save();
+    ctx.transform((x1 - x0) / 512, (y1 - y0) / 512, (x3 - x0) / 512, (y3 - y0) / 512, x0, y0);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = css(rgb);
+    ctx.fill(p);
+    ctx.restore();
+    return true;
   };
 
   // --- Sound ----------------------------------------------------------------------------------
@@ -235,6 +253,7 @@
       poly,
       line,
       play_sound: (id) => playSound(id),
+      draw_icon: drawIcon,
       random_seed: () => Math.floor(Math.random() * 2 ** 31) * 4096 + (Date.now() % 4096),
       load_count: (which) => { try { return +(localStorage.getItem(SAVE[which]) || 0) | 0; } catch (e) { return 0; } },
       save_counts: (cleared, best) => {

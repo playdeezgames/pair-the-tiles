@@ -23,6 +23,9 @@ foreign canvas {
 	load_count :: proc(which: i32) -> i32 ---
 	save_counts :: proc(cleared, best_tenths: i32) ---
 	random_seed :: proc() -> f64 ---
+	// A game-icons.net icon (512 by 512) filled onto the parallelogram whose corners are p0 (the icon's
+	// top left), p1 (top right) and p3 (bottom left), in logical pixels. False until the icons are ready.
+	draw_icon :: proc(kind: i32, x0, y0, x1, y1, x3, y3: f32, rgb: u32, alpha: f32) -> b32 ---
 }
 
 W :: 320
@@ -343,13 +346,26 @@ draw_tile :: proc(i: int) {
 		in_q := top_quad(t, 0.07)
 		fill_world_poly(in_q[:], HILITE, 0, HILITE, true)
 	}
-	// The glyph
+	// The icon (game-icons.net), in the face's middle; the old shapes stand in until the icons load.
+	col := COLOUR[t.kind / game.SHAPES]
+	{
+		ICON :: 0.8 // the icon's square, in cells
+		y := c.y + TILE_H + 0.001
+		a := to_cam({c.x - ICON / 2, y, c.z - ICON / 2})
+		b := to_cam({c.x + ICON / 2, y, c.z - ICON / 2})
+		d := to_cam({c.x - ICON / 2, y, c.z + ICON / 2})
+		if a.z > NEAR && b.z > NEAR && d.z > NEAR {
+			ax, ay := project(a)
+			bx, by := project(b)
+			dx, dy := project(d)
+			if draw_icon(i32(t.kind), ax, ay, bx, by, dx, dy, col, 1 if free else 0.45) {return}
+		}
+	}
 	pts: [16][2]f32
 	n := glyph_pts(t.kind % game.SHAPES, &pts)
 	world: [16]V3
 	y := c.y + TILE_H + 0.001
 	for k in 0 ..< n {world[k] = {c.x + pts[k][0], y, c.z + pts[k][1] * 1.15}}
-	col := COLOUR[t.kind / game.SHAPES]
 	fill_world_poly(world[:n], col, 0.45 if free else 0.2, col)
 }
 

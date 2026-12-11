@@ -27,3 +27,8 @@
   points and clicks tiles, and a strip of buttons (hint, undo, new deal) sits at the bottom. Gamepad: d-pad
   or stick, A pick, X hint, B undo, Y new deal.
 - Effect sounds only, no music.
+
+## The user's findings
+
+- December 11, 2026: the status line ("Space picks this tile." and the rest) looked crossed out, because the
+  table's front edge ran through it. The top and bottom HUD lines now sit on solid bands.

@@ -442,8 +442,17 @@ panel :: proc(x0, y0, x1, y1: f32) {
 	poly(&pts[0], 4, BG, 0.88, FURNITURE, false)
 }
 
+band :: proc(y0, y1: f32) {
+	pts := [8]f32{0, y0, W, y0, W, y1, 0, y1}
+	poly(&pts[0], 4, BG, 1, BG, false)
+}
+
 draw_hud :: proc() {
 	g := &state
+	// Solid bands behind the text, so no table or floor line runs through it (the user saw the status
+	// line struck through, December 11, 2026).
+	band(0, 12)
+	if g.phase == .Play {band(STRIP_Y - 12, H)}
 	draw_text(4, 9, fmt.tprintf("TILES %d", game.remaining(g)), TEXT, 1, false)
 	draw_text(W / 2, 9, fmt.tprintf("PAIRS OPEN %d", game.moves(g)), TEXT if game.moves(g) > 0 else PICKED, 1, true)
 	draw_text(W - 30, 9, clock(g.time), TEXT, 1, false)

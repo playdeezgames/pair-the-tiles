@@ -12,6 +12,8 @@
   downloading 18 icons (16 by Lorc, the VHS by Caro Asercion, the cardboard box by Delapouite; CC BY 3.0).
   Each kind is one icon, filled as a vector onto the tile's face, in the kind's colour; blocked tiles show
   it at 45 percent. The old shapes remain only as a stand-in until the icons load.
+- December 11, 2026: "swap the mushroom for something bolder"; the user picked Lorc's acorn from four
+  offered. It takes the mushroom's kind (7, magenta).
 
 ## Provisional choices (the agent's, December 11, 2026; confirm with the user)
 

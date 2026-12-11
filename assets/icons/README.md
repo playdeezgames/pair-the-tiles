@@ -2,10 +2,11 @@
 
 From game-icons.net (https://game-icons.net/), licensed CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/). Downloaded December 11, 2026 from the site's icon repository
-on GitHub (`game-icons/icons`, branch `master`), unchanged. Credit is given in the page footer and the README.
+on GitHub (`game-icons/icons`, branch `master`), unchanged. The acorn replaced the mushroom-gills icon the same day (too weak at tile size;
+the user asked for something bolder and picked the acorn). Credit is given in the page footer and the README.
 
 - By Lorc (https://lorcblog.blogspot.com/): anchor, key, crown, moon, sun, maple-leaf, pine-tree,
-  mushroom-gills, feather, butterfly, cat, owl, octopus, turtle, hourglass, umbrella.
+  acorn, feather, butterfly, cat, owl, octopus, turtle, hourglass, umbrella.
 - By Caro Asercion: vhs.
 - By Delapouite (https://delapouite.com/): cardboard-box.
 

@@ -14,7 +14,7 @@ cp assets/font/m5x7.png build/web/font.png
 # black background square). The order is the game's kinds 0 to 17.
 python3 -I - assets/icons build/web/icons.js <<'PY'
 import json, re, sys
-order = ["anchor", "key", "crown", "moon", "sun", "maple-leaf", "pine-tree", "acorn", "feather",
+order = ["anchor", "key", "enrage", "moon", "sun", "maple-leaf", "pine-tree", "acorn", "feather",
          "butterfly", "cat", "owl", "octopus", "turtle", "hourglass", "umbrella", "vhs", "cardboard-box"]
 paths = []
 for name in order:

@@ -14,6 +14,8 @@
   it at 45 percent. The old shapes remain only as a stand-in until the icons load.
 - December 11, 2026: "swap the mushroom for something bolder"; the user picked Lorc's acorn from four
   offered. It takes the mushroom's kind (7, magenta).
+- December 11, 2026: "swap the crown for enrage (enrage is what i use as my icon for my twitch stream)".
+  Delapouite's enrage takes the crown's kind (2, cyan).
 
 ## Provisional choices (the agent's, December 11, 2026; confirm with the user)
 

@@ -31,8 +31,10 @@ command, `qa_take_pair()` takes a hinted pair. Screenshots show the frame before
 ## Rules (from the vault's `Home.md`, `/home/yermom/git/bok-of-splorr/splorr`)
 
 - Never `git push` or ship unless the user says so ("push" is `git push`; "ship" is itch.io).
-- No GitHub repo yet. GitHub Pages is the default for Odin/wasm games, but creating the repo, making it
-  public and enabling Pages is the user's call (`tools/pages.sh` builds `docs/`).
+- GitHub Pages: the repo is public (https://github.com/playdeezgames/pair-the-tiles) and Pages serves
+  `main` `/docs` at https://playdeezgames.github.io/pair-the-tiles/ (since December 11, 2026, the user's
+  "Yes, set up Pages"). To update it, run `tools/pages.sh`, commit `docs/`, and push only when the user
+  says push.
 - itch.io: no page. `tools/ship.sh` / `shippit.sh` push only with `--push`, on the user's "ship", after
   Coxswain's `ship_today`. LootLocker "Send feedback" link not added yet.
 - Vault note: `Games/Pair the Tiles.md`.
